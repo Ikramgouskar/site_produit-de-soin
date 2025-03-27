@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve a Table - Café Bordeaux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7D2027;
+            --primary-light: #9E3A42;
+            --primary-dark: #590F14;
+            --secondary: #D4A76A;
+            --secondary-light: #E8C9A3;
+            --secondary-dark: #B38545;
+            --accent: #2C1315;
+            --text-dark: #333333;
+            --text-light: #F5F5F5;
+            --background: #FFFFFF;
+            --background-alt: #F9F4F5;
+            --background-dark: #2D2021;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 16px;
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+        }
+
+        .dark-mode {
+            --primary: #B34050;
+            --primary-light: #D85F6A;
+            --primary-dark: #7D1A24;
+            --secondary: #D4A76A;
+            --secondary-light: #E8C9A3;
+            --secondary-dark: #B38545;
+            --accent: #411B1E;
+            --text-dark: #E0E0E0;
+            --text-light: #F5F5F5;
+            --background: #1A1415;
+            --background-alt: #2A1D1F;
+            --background-dark: #0F0A0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-dark);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-medium), color var(--transition-medium);
+        }
+
+        h1, h2, h3, h4, h5, h5 {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            transition: color var(--transition-medium);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: var(--text-light);
+            border-radius: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-fast);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--primary-dark);
+            transition: var(--transition-fast);
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-medium);
+        }
+
+        .section-header.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .divider-line {
+            height: 2px;
+            width: 50px;
+            background-color: var(--secondary);
+            margin: 0 10px;
+        }
+
+        .divider i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: #e3caa5;            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition-fast), background-color var(--transition-medium);
+        }
+
+        .dark-mode .navbar {
+            background-color: rgba(26, 20, 21, 0.95);
+        }
+
+        .logo h2 {
+    font-family: var(--font-secondary);
+    font-size: 1.8rem;
+    margin-bottom: 0;
+    color: #6F4E37;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo i {
+    font-size: 1.5rem;
+    color: var(--secondary);
+}
+
+        .coffee-icon {
+            width: 40px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-left: auto;
+            margin-right: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .reserve-btn {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .reserve-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--background-alt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: var(--transition-fast), background-color var(--transition-medium);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-light);
+            color: var(--text-light);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .bar {
+            height: 3px;
+            width: 100%;
+            background-color: var(--primary);
+            border-radius: 10px;
+            transition: var(--transition-fast), background-color var(--transition-medium);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            background-color: var(--background-alt);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            transition: background-color var(--transition-medium);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('/placeholder.svg?height=800&width=1200');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 0.5s;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+            transition: color var(--transition-medium);
+        }
+
+        /* Reservation Section */
+        .reservation {
+            padding: 5rem 0;
+            background-color: var(--background);
+            position: relative;
+            transition: background-color var(--transition-medium);
+        }
+
+        .reservation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .reservation-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-medium);
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .reservation-image.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reservation-image:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .reservation-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: var(--transition-medium);
+        }
+
+        .reservation-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(125, 32, 39, 0.2), rgba(125, 32, 39, 0.5));
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition-medium);
+        }
+
+        .reservation-image:hover::before {
+            opacity: 1;
+        }
+
+        .reservation-form-container {
+            flex: 1;
+            min-width: 300px;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: var(--transition-medium), background-color var(--transition-medium);
+        }
+
+        .reservation-form-container.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reservation-form {
+            background-color: var(--background-alt);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: background-color var(--transition-medium);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            transition: color var(--transition-medium);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            transition: color var(--transition-medium);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(125, 32, 39, 0.2);
+            border-radius: var(--border-radius-md);
+            background-color: var(--background);
+            color: var(--text-dark);
+            font-family: var(--font-primary);
+            transition: var(--transition-fast), background-color var(--transition-medium), color var(--transition-medium);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(125, 32, 39, 0.15);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            transition: color var(--transition-medium);
+        }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .time-slot {
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(125, 32, 39, 0.3);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            background-color: var(--background);
+            color: var(--text-dark);
+        }
+
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border-color: var(--primary);
+        }
+
+        .time-slot:hover:not(.selected) {
+            background-color: rgba(125, 32, 39, 0.1);
+        }
+
+        .btn-reserve {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Policy Section */
+        .policy {
+            padding: 4rem 0;
+            background-color: var(--background-alt);
+            transition: background-color var(--transition-medium);
+        }
+
+        .policy-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+
+        .policy-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 2rem;
+            background-color: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-medium), background-color var(--transition-medium);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .policy-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .policy-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .policy-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(125, 32, 39, 0.1);
+            color: var(--primary);
+            font-size: 1.5rem;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            transition: background-color var(--transition-fast), color var(--transition-medium);
+        }
+
+        .policy-item:hover .policy-icon {
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .policy-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .policy-text {
+            color: var(--text-dark);
+            transition: color var(--transition-medium);
+        }
+
+        /* Special Tables Section */
+        .special-tables {
+            padding: 5rem 0;
+            background-color: var(--background);
+            transition: background-color var(--transition-medium);
+        }
+
+        .tables-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .table-item {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-medium);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .table-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .table-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .table-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .table-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-medium);
+        }
+
+        .table-item:hover .table-image img {
+            transform: scale(1.1);
+        }
+
+        .table-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            transition: var(--transition-medium);
+        }
+
+        .table-item:hover .table-overlay {
+            background: linear-gradient(to bottom, rgba(125, 32, 39, 0.3), rgba(125, 32, 39, 0.8));
+        }
+
+        .table-title {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .table-desc {
+            color: var(--text-light);
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .table-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 0.8rem;
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            padding: 3rem 0 0;
+            transition: background-color var(--transition-medium);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-link {
+            opacity: 0.8;
+            transition: var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-icon {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(125, 32, 39, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-light);
+            transition: var(--transition-fast);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+            border: none;
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Success Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-medium);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--background);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: var(--transition-medium), background-color var(--transition-medium);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-light);
+            color: var(--text-light);
+            font-size: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-message {
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            transition: color var(--transition-medium);
+        }
+
+        .reservation-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--background-alt);
+            display: inline-block;
+            border-radius: var(--border-radius-md);
+            transition: color var(--transition-medium), background-color var(--transition-medium);
+        }
+
+        .btn-close {
+            margin-top: 1rem;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .reservation-container {
+                flex-direction: column;
+            }
+
+            .reservation-image, .reservation-form-container {
+                width: 100%;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--background);
+                padding: 2rem;
+                box-shadow: var(--shadow-md);
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition-medium);
+                z-index: -1;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                z-index: 999;
+            }
+
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .policy-container, .tables-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <h2><i class="fas fa-coffee"></i> CoffeeKaram</h2>
+
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#menu" class="nav-link">Menu</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#" class="reserve-btn">RESERVE A TABLE</a>
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+    <div class="menu-toggle" id="menuToggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Reserve Your Table</h1>
+            <p class="hero-subtitle">Enjoy an unforgettable dining experience in our elegant atmosphere</p>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation">
+        <div class="container">
+            <div class="reservation-container">
+               
+                <div class="reservation-form-container" id="reservationForm">
+                    <div class="reservation-form">
+                        <div class="form-header">
+                            <h3>Book Your Table</h3>
+                            <p>Fill out the form below to reserve your spot</p>
+                        </div>
+                        <form id="bookingForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" name="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="guests">Number of Guests</label>
+                                    <select id="guests" name="guests" required>
+                                        <option value="" disabled selected>Select number</option>
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="5">5 People</option>
+                                        <option value="6">6 People</option>
+                                        <option value="7+">7+ People</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Time</label>
+                                <div class="time-slots">
+                                    <div class="time-slot" data-time="17:00">5:00 PM</div>
+                                    <div class="time-slot" data-time="17:30">5:30 PM</div>
+                                    <div class="time-slot" data-time="18:00">6:00 PM</div>
+                                    <div class="time-slot" data-time="18:30">6:30 PM</div>
+                                    <div class="time-slot" data-time="19:00">7:00 PM</div>
+                                    <div class="time-slot" data-time="19:30">7:30 PM</div>
+                                    <div class="time-slot" data-time="20:00">8:00 PM</div>
+                                    <div class="time-slot" data-time="20:30">8:30 PM</div>
+                                    <div class="time-slot" data-time="21:00">9:00 PM</div>
+                                </div>
+                                <input type="hidden" id="time" name="time" required>
+                                <div class="form-note">Select a preferred time slot</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="occasion">Special Occasion</label>
+                                <select id="occasion" name="occasion">
+                                    <option value="" selected>None</option>
+                                    <option value="birthday">Birthday</option>
+                                    <option value="anniversary">Anniversary</option>
+                                    <option value="date">Date Night</option>
+                                    <option value="business">Business Dinner</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="requests">Special Requests</label>
+                                <textarea id="requests" name="requests" placeholder="Any dietary restrictions or special requests?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-reserve">Reserve Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Section -->
+    <section class="policy">
+        <div class="container">
+            <div class="section-header" id="policyHeader">
+                <h2 class="section-title">Reservation Policies</h2>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <i class="fas fa-utensils"></i>
+                    <div class="divider-line"></div>
+                </div>
+                <p>Please review our policies before making your reservation</p>
+            </div>
+            <div class="policy-container">
+                <div class="policy-item" id="policyItem1">
+                    <div class="policy-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="policy-title">Arrival Time</h3>
+                    <p class="policy-text">Please arrive within 15 minutes of your reservation time. Tables may be released after this period to accommodate waiting guests.</p>
+                </div>
+                <div class="policy-item" id="policyItem2">
+                    <div class="policy-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3 class="policy-title">Cancellation Policy</h3>
+                    <p class="policy-text">Cancellations must be made at least 24 hours in advance. No-shows or late cancellations may incur a fee of $25 per person.</p>
+                </div>
+                <div class="policy-item" id="policyItem3">
+                    <div class="policy-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="policy-title">Group Reservations</h3>
+                    <p class="policy-text">For parties of 7 or more, please contact us directly. A 20% gratuity will be added to the final bill for groups of 6 or more.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Tables Section -->
+    <section class="special-tables">
+        <div class="container">
+            <div class="section-header" id="tablesHeader">
+                <h2 class="section-title">Special Tables</h2>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <i class="fas fa-wine-glass-alt"></i>
+                    <div class="divider-line"></div>
+                </div>
+                <p>Enhance your dining experience with our premium seating options</p>
+            </div>
+            <div class="tables-container">
+                <div class="table-item" id="tableItem1">
+                    <span class="table-badge">Popular</span>
+                    <div class="table-image">
+                        <img src="image/fenetre.jpg?height=400&width=600" alt="Window table">
+                    </div>
+                    <div class="table-overlay">
+                        <h3 class="table-title">Window Table</h3>
+                        <p class="table-desc">Enjoy the beautiful view of the city while dining in elegance.</p>
+                        <a href="#reservation" class="btn">Reserve</a>
+                    </div>
+                </div>
+                <div class="table-item" id="tableItem2">
+                    <div class="table-image">
+                        <img src="image/booth.jpg?height=400&width=600" alt="Private booth">
+                    </div>
+                    <div class="table-overlay">
+                        <h3 class="table-title">Private Booth</h3>
+                        <p class="table-desc">Intimate seating for couples or small groups seeking privacy.</p>
+                        <a href="#reservation" class="btn">Reserve</a>
+                    </div>
+                </div>
+                <div class="table-item" id="tableItem3">
+                    <span class="table-badge">VIP</span>
+                    <div class="table-image">
+                        <img src="image/vip.jpg?height=400&width=600" alt="Chef's table">
+                    </div>
+                    <div class="table-overlay">
+                        <h3 class="table-title">Chef's Table</h3>
+                        <p class="table-desc">Premium experience with a view of our master chefs at work.</p>
+                        <a href="#reservation" class="btn">Reserve</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                    </div>
+                    <p>Experience the rich flavors and elegant atmosphere of our French-inspired cuisine in the heart of the city.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Home</a>
+                        <a href="#" class="footer-link">Menu</a>
+                        <a href="#" class="footer-link">Reservations</a>
+                        <a href="#" class="footer-link">About Us</a>
+                        <a href="#" class="footer-link">Contact</a>
+                       
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <p>123 Wine Street, Bordeaux District</p>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <p>(123) 456-7890</p>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <p>info@cafebordeaux.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <p>Mon-Sun: 5:00 PM - 11:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="modal-title">Reservation Confirmed!</h2>
+            <p class="modal-message">Your table has been reserved successfully. We look forward to serving you.</p>
+            <div class="reservation-number">Confirmation #: <span id="confirmationNumber">BRD-12345</span></div>
+            <p>A confirmation email has been sent to your email address.</p>
+            <button class="btn btn-close" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const navbar = document.querySelector('.navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        const themeToggle = document.getElementById('themeToggle');
+        const backToTop = document.getElementById('backToTop');
+        const timeSlots = document.querySelectorAll('.time-slot');
+        const bookingForm = document.getElementById('bookingForm');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        const confirmationNumber = document.getElementById('confirmationNumber');
+        
+        // Animation elements
+        const reservationImage = document.getElementById('reservationImage');
+        const reservationForm = document.getElementById('reservationForm');
+        const policyHeader = document.getElementById('policyHeader');
+        const policyItems = document.querySelectorAll('.policy-item');
+        const tablesHeader = document.getElementById('tablesHeader');
+        const tableItems = document.querySelectorAll('.table-item');
+
+        // Toggle navigation menu
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Toggle theme
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+            
+            // Animate elements on scroll
+            const scrollPosition = window.scrollY + window.innerHeight;
+            
+            if (reservationImage && isInViewport(reservationImage)) {
+                reservationImage.classList.add('animate');
+            }
+            
+            if (reservationForm && isInViewport(reservationForm)) {
+                reservationForm.classList.add('animate');
+            }
+            
+            if (policyHeader && isInViewport(policyHeader)) {
+                policyHeader.classList.add('animate');
+            }
+            
+            policyItems.forEach(item => {
+                if (isInViewport(item)) {
+                    item.classList.add('animate');
+                }
+            });
+            
+            if (tablesHeader && isInViewport(tablesHeader)) {
+                tablesHeader.classList.add('animate');
+            }
+            
+            tableItems.forEach(item => {
+                if (isInViewport(item)) {
+                    item.classList.add('animate');
+                }
+            });
+        });
+
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.85 &&
+                rect.bottom >= 0
+            );
+        }
+
+        // Back to top button
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Time slot selection
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                // Remove 'selected' class from all slots
+                timeSlots.forEach(s => s.classList.remove('selected'));
+                // Add 'selected' class to clicked slot
+                slot.classList.add('selected');
+                // Set the hidden input value
+                document.getElementById('time').value = slot.getAttribute('data-time');
+            });
+        });
+
+        // Form submission
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Generate random confirmation number
+            const randomNumber = Math.floor(Math.random() * 90000) + 10000;
+            confirmationNumber.textContent = `BRD-${randomNumber}`;
+            
+            // Show success modal
+            successModal.classList.add('show');
+            
+            // Reset form
+            bookingForm.reset();
+            timeSlots.forEach(s => s.classList.remove('selected'));
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            successModal.classList.remove('show');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.remove('show');
+            }
+        });
+
+        // Initial animations
+        window.addEventListener('load', () => {
+            // Trigger scroll event to check for elements in viewport on load
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
+
