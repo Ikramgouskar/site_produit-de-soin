@@ -1,6 +1,6 @@
 /* Base Styles */
 :root {
-  --primary-color: #e7d4ba;
+  --primary-color: #b79563;
   --secondary-color: #a67c94;
   --accent-color: #42322c;
   --text-color: #433535;
@@ -112,7 +112,7 @@ img {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 5%;
-  height: 60px;
+  height: 70px;
   position: fixed;
   top: 0;
   left: 0;
@@ -132,7 +132,8 @@ img {
 .logo h2 {
   font-family: "Pacifico", cursive;
   color: var(--accent-color);
-  font-size: 1.8rem;
+  font-size: 2.4rem;
+  
   position: relative;
   overflow: hidden;
 }
@@ -285,18 +286,18 @@ img {
 
 
 .cursor-inner {  
-  padding-top: 25px;
+  padding-top: 20px;
   font-family:  Arial, sans-serif;
-  font-size: 20px;
-  padding-left: 500px;
-  padding-bottom: 25px;
+  font-size: 18px;
+  padding-left: 620px;
+  padding-bottom: 20px;
 }
 
 .cursor-follower {  
    font-family: "Pacifico", cursive;
   font-weight: 400;
   font-style: normal;
-font-size: 17px;
+font-size: 20px;
   padding-left: 280px;
 
 
@@ -308,9 +309,9 @@ font-size: 17px;
     font-family: "Pacifico", cursive;
   font-weight: 400;
   font-style: normal;
-  font-size: 17px;
+  font-size: 20px;
   padding-top: 3px;
-  padding-left: 535px;
+  padding-left: 555px;
   
 }
 
